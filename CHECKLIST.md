@@ -88,4 +88,4 @@
 
 ---
 
-*Last updated: 2026-10-24 - Batches A-D complete; v0.1.0 released*
+*Last updated: 2026-11-30 - Batches A-D complete; work in progress (pre-release)*
