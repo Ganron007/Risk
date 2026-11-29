@@ -13,3 +13,30 @@ docs/img/*.png
 build/
 dist/
 
+# Secrets & local tooling
+.env
+.env.*
+!docker/verifywise.env.example
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.cursor/
+.claude/
+.agents/
+scratch/
+
+# Internal / planning / agent docs (kept locally, excluded from public repo)
+AGENTS.md
+CHECKLIST.md
+docs/internal/
+docs/PLAN.md
+docs/plan_v2.md
+docs/exercise-quality-audit.md
+docs/CISSP-CHAPTER-MAPPING.md
+docs/CISSP-COVERAGE-MATRIX.md
+docs/GRC-PLATFORM-COVERAGE.md
+
