@@ -57,35 +57,35 @@ Run **one stack at a time** on constrained hosts — see [`docker/README.md`](do
 
 ---
 
-## Architecture
+## Lab Architecture
 
 ```text
-CADRE tool outputs (Zeek, Suricata, Nexus, Ansible, Velociraptor, …)
-        │
-        ▼
- adapters → ingest → dedupe → risk_engine
-                                      │
-                         ┌────────────┴────────────┐
-                         ▼                         ▼
-                   CISO Assistant              VerifyWise
-                   (classic GRC)               (AI governance)
-                         │                         │
-                         └────────────┬────────────┘
-                                      ▼
-                         feedback → approval → ansible (optional)
-                                      │
-                                      ▼
-                              board_report / cross_platform
+                            CISSP Risk Practice Lab
+                                       │
+        ┌──────────────────────────────┼──────────────────────────────┐
+        ▼                              ▼                              ▼
+  Pillar 1: Theory & Math        Pillar 2: Classic GRC          Pillar 3: AI Governance
+   (87 CISSP Exercises)             (CISO Assistant)                 (VerifyWise)
+  ──────────────────────         ──────────────────────         ──────────────────────
+  • Qualitative (3×3, 5×5)       • ISO 27001 (SoA)              • EU AI Act Tiering
+  • Quantitative (ALE/SLE/ARO)   • SOC 2 Trust Criteria         • ISO 42001 Framework
+  • BIA, RTO, RPO, MTD           • NIST CSF 2.0 Mapping         • NIST AI RMF Functions
+  • Risk Appetite & KRI          • 5×5 ISO-27005 Matrices       • Model Inventory
+  • Policies & Governance        • Risk Owner & Treatment       • AI Risk Mitigations
 ```
+
+### Tooling Modules (`src/`)
 
 | Module | Role |
 |--------|------|
 | `adapters` | SARIF / JSON / JSONL → unified findings (Praxis, RevAI, DarkAI, …) |
-| `risk_engine` | 3×3 likelihood × impact scoring |
-| `board_report` | Executive memo from frozen samples or live SIEM |
-| `cross_platform` | Unified CISO + VerifyWise view |
+| `ingest` / `dedupe` | Validate unified findings and deduplicate by ID or SHA-256 fingerprint |
+| `risk_engine` | 3×3 likelihood × impact scoring + CADRE feedback generation |
+| `board_report` | Executive memo from frozen samples (or optional live SIEM) |
+| `cross_platform` | Unified CISO Assistant + VerifyWise risk rollup & HTML dashboard |
+| `server` | HTTP server for the `Risk` container (`:8895`, `/health`, `/api/refresh`) |
 | `approval_workflow` | Human gate for critical remediation proposals |
-| `ansible_integration` | Dry-run / generate remediation playbooks |
+| `ansible_integration` | Dry-run / generate remediation & rollback playbooks |
 
 ---
 
